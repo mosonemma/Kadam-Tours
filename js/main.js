@@ -606,11 +606,6 @@ document.addEventListener("DOMContentLoaded", () => {
         console.error("Could not load tour packages:", err);
         packageGrids.forEach((grid) => {
           grid.setAttribute("aria-busy", "false");
-          const status = document.createElement("p");
-          status.className = "form-note";
-          status.setAttribute("role", "status");
-          status.textContent = "Could not load current package details. Displayed prices may be outdated.";
-          grid.insertAdjacentElement("afterend", status);
         });
 
         const packageLoadError = document.getElementById("packageLoadError");
@@ -769,3 +764,79 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+/* ==================================================
+   HOMEPAGE PACKAGES (index.html only)
+   Exits immediately on every page without .hp-packages.
+   Adds the entrance animation, the glow that follows the pointer,
+   and the featured badge. A MutationObserver re-applies them
+   if the API code above replaces the cards after load.
+   ================================================== */
+(function () {
+  "use strict";
+
+  var section = document.querySelector(".hp-packages");
+  if (!section) return;
+  var grid = section.querySelector(".package-grid");
+  if (!grid) return;
+
+  // Featured recommendations (editorial picks, not booking data):
+  // the Mt. Kadam hike (the brand's namesake, lowest entry price)
+  // and the 7-day Karamoja adventure (the most complete route).
+  var FEATURED_HREFS = ["mt-kadam-hike", "karamoja-7-days"];
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasIO = "IntersectionObserver" in window;
+
+  var io = hasIO
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("hp-in");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 })
+    : null;
+
+  function markFeatured(cards) {
+    FEATURED_HREFS.forEach(function (href) {
+      if (grid.querySelector("[data-hp-pick='" + href + "']")) return;
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].classList.contains("hp-featured")) continue;
+        if (!cards[i].querySelector("a[href*='" + href + "']")) continue;
+        cards[i].classList.add("hp-featured");
+        cards[i].setAttribute("data-hp-pick", href);
+        var badge = document.createElement("span");
+        badge.className = "hp-badge";
+        badge.textContent = "★ Featured Pick";
+        cards[i].insertBefore(badge, cards[i].firstChild);
+        break;
+      }
+    });
+  }
+
+  function enhance() {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".package-card--tour"));
+    markFeatured(cards);
+    cards.forEach(function (card, i) {
+      if (card.dataset.hpReady) return;
+      card.dataset.hpReady = "1";
+      card.style.setProperty("--hp-i", String(i));
+
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        card.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+
+      if (io && !reduceMotion) io.observe(card);
+      else card.classList.add("hp-in");
+    });
+  }
+
+  if (!reduceMotion && hasIO) section.classList.add("hp-anim");
+  enhance();
+
+  new MutationObserver(enhance).observe(grid, { childList: true });
+})();
