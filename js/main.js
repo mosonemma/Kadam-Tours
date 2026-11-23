@@ -840,3 +840,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
   new MutationObserver(enhance).observe(grid, { childList: true });
 })();
+
+/* ==================================================
+   ABOUT PAGE (about.html only)
+   Soft 3D tilt on the "Our Story" image card.
+   Exits immediately on every page without .story-card,
+   on touch screens and when reduced motion is requested.
+   ================================================== */
+(function () {
+  "use strict";
+
+  var cards = document.querySelectorAll(".story-card");
+  if (!cards.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!window.matchMedia("(hover: hover)").matches) return;
+
+  cards.forEach(function (card) {
+    var frame = null;
+
+    card.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(function () {
+        card.style.setProperty("--ry", (px * 8).toFixed(2) + "deg");
+        card.style.setProperty("--rx", (-py * 8).toFixed(2) + "deg");
+      });
+    });
+
+    card.addEventListener("pointerleave", function () {
+      if (frame) cancelAnimationFrame(frame);
+      card.style.setProperty("--rx", "0deg");
+      card.style.setProperty("--ry", "0deg");
+    });
+  });
+})();

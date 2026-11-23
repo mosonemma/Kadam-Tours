@@ -36,7 +36,13 @@
   <div class="container">
     <div class="about-grid" style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;">
       <div class="about-image reveal">
-        <img src="images/about/IMG_1574.JPG.jpeg" alt="About Mt.Kadam Tours" style="border-radius:2px;">
+        <div class="story-card">
+          <span class="story-frame" aria-hidden="true"></span>
+          <figure class="story-figure">
+            <img src="images/about/IMG_1574.JPG.jpeg" alt="About Mt.Kadam Tours" loading="lazy">
+            <figcaption class="story-caption"><i class="fas fa-location-dot" aria-hidden="true"></i> Karamoja, Uganda</figcaption>
+          </figure>
+        </div>
       </div>
       <div class="about-content reveal">
         <div class="eyebrow">Our Story</div>
@@ -118,47 +124,59 @@
       <h2>Meet Our Team</h2>
       <p>Passionate tourism professionals committed to creating memorable journeys.</p>
     </div>
-    <div class="destination-grid">
-      <div class="destination-card reveal">
-        <img src="images/team/Sylva.png" alt="Lokorio Sylvesto">
-        <div class="destination-info">
-          <h3 style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;color:var(--ochre-deep);">Executive Officer</h3>
-          <h2 style="font-size:1.2rem;margin:6px 0 10px;">Lokorio Sylvesto</h2>
+    <div class="team-grid">
+      <article class="team-card reveal" style="--i:0">
+        <div class="team-photo">
+          <img src="images/team/Sylva.webp" alt="Lokorio Sylvesto" loading="lazy">
+          <span class="team-role">Executive Officer</span>
+        </div>
+        <div class="team-info">
+          <p class="team-founder"><i class="fas fa-star" aria-hidden="true"></i> Founder</p>
+          <h3>Lokorio Sylvesto</h3>
           <p>Leads Mt.Kadam Tours with a vision for sustainable tourism.</p>
         </div>
-      </div>
-      <div class="destination-card reveal">
-        <img src="images/team/Sharon.png" alt="Longora Sharon">
-        <div class="destination-info">
-          <h3 style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;color:var(--ochre-deep);">Operations Manager</h3>
-          <h2 style="font-size:1.2rem;margin:6px 0 10px;">Longora Sharon</h2>
+      </article>
+      <article class="team-card reveal" style="--i:1">
+        <div class="team-photo">
+          <img src="images/team/Sharon.webp" alt="Longora Sharon" loading="lazy">
+          <span class="team-role">Operations Manager</span>
+        </div>
+        <div class="team-info">
+          <p class="team-founder"><i class="fas fa-star" aria-hidden="true"></i> Founder</p>
+          <h3>Longora Sharon</h3>
           <p>Oversees tour planning, logistics, and customer experiences.</p>
         </div>
-      </div>
-      <div class="destination-card reveal">
-        <img src="images/team/adupa.jpeg" alt="Adupa John Bosco">
-        <div class="destination-info">
-          <h3 style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;color:var(--ochre-deep);">Social Cohesion Officer</h3>
-          <h2 style="font-size:1.2rem;margin:6px 0 10px;">Adupa John Bosco</h2>
+      </article>
+      <article class="team-card reveal" style="--i:2">
+        <div class="team-photo">
+          <img src="images/team/adupa.jpeg" alt="Adupa John Bosco" loading="lazy">
+          <span class="team-role">Social Cohesion Officer</span>
+        </div>
+        <div class="team-info">
+          <h3>Adupa John Bosco</h3>
           <p>Focuses on community engagement and social impact initiatives.</p>
         </div>
-      </div>
-       <div class="destination-card reveal">
-        <img src="images/team/lowosit.jpeg" alt="Lowosit Johnathan Opio">
-        <div class="destination-info">
-          <h3 style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;color:var(--ochre-deep);">Head Tours</h3>
-          <h2 style="font-size:1.2rem;margin:6px 0 10px;">Lowosit Johnathan Opio</h2>
+      </article>
+      <article class="team-card reveal" style="--i:3">
+        <div class="team-photo">
+          <img src="images/team/lowosit.jpeg" alt="Lowosit Johnathan Opio" loading="lazy">
+          <span class="team-role">Head Tours</span>
+        </div>
+        <div class="team-info">
+          <h3>Lowosit Johnathan Opio</h3>
           <p>Leads the tours and ensures a memorable experience for every traveler.</p>
         </div>
-      </div>
-      <div class="destination-card reveal">
-        <img src="images/about/moson.jpeg" alt="Moson Emmanuel">
-        <div class="destination-info">
-          <h3 style="font-family:var(--font-mono);font-size:0.75rem;text-transform:uppercase;color:var(--ochre-deep);">Tech Officer</h3>
-          <h2 style="font-size:1.2rem;margin:6px 0 10px;">Moson Emmanuel</h2>
+      </article>
+      <article class="team-card reveal" style="--i:4">
+        <div class="team-photo">
+          <img src="images/team/moson.webp" alt="Moson Emmanuel" loading="lazy">
+          <span class="team-role">Tech Officer</span>
+        </div>
+        <div class="team-info">
+          <h3>Moson Emmanuel</h3>
           <p>Manages digital platforms, online presence, and technology solutions.</p>
         </div>
-      </div>
+      </article>
     </div>
   </div>
 </section>
