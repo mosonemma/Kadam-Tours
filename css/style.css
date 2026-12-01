@@ -446,6 +446,54 @@ p{ color:var(--bark-soft); }
 .testimonial-card span{ font-size:0.8rem; color:var(--bark-soft); }
 
 /* ==================================================================
+   TRIPADVISOR REVIEW CALL-TO-ACTION (index.html, under "What travelers say")
+   Uses the existing design tokens from style.css, so load this file
+   AFTER css/style.css. Every rule is scoped to .ta-review.
+   ================================================================== */
+
+.ta-review{
+  position:relative; overflow:hidden;
+  max-width:760px; margin:56px auto 0; padding:38px 34px 32px;
+  display:flex; align-items:center; gap:26px;
+  background:var(--dusk); color:var(--cream); border-radius:2px;
+}
+/* Karamojong beadwork band, same as .kp-cta and .next-adventure */
+.ta-review::before{
+  content:''; position:absolute; top:0; left:0; right:0; height:6px;
+  background:repeating-linear-gradient(90deg,var(--bead-red) 0 28px,var(--bead-gold) 28px 56px,var(--cream) 56px 84px,var(--bead-blue) 84px 112px,var(--bark) 112px 140px);
+}
+
+.ta-review-icon{
+  flex:0 0 64px; width:64px; height:64px; border-radius:50%;
+  display:grid; place-items:center;
+  background:#00AA6C; color:var(--bark); font-size:1.9rem;
+}
+
+.ta-review-body{ flex:1; min-width:0; }
+.ta-review-body h3{ color:var(--cream); font-size:1.35rem; margin-bottom:8px; }
+.ta-review-body p{ color:rgba(251,247,238,0.78); font-size:0.95rem; }
+
+.ta-review-stars{ color:var(--bead-gold); font-size:0.85rem; letter-spacing:3px; margin-bottom:10px; }
+
+.ta-review-action{ flex:0 0 auto; }
+.ta-review .btn-ta{
+  background:#00AA6C; color:var(--bark); border-color:#00AA6C;
+  white-space:nowrap;
+}
+.ta-review .btn-ta:hover{ background:#34E0A1; border-color:#34E0A1; transform:translateY(-2px); }
+
+@media (max-width:720px){
+  .ta-review{ flex-direction:column; align-items:flex-start; text-align:left; padding:36px 22px 26px; }
+  .ta-review-action,
+  .ta-review .btn-ta{ width:100%; }
+  .ta-review .btn-ta{ white-space:normal; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ta-review .btn-ta:hover{ transform:none; }
+}
+
+/* ==================================================================
    NEWSLETTER / CTA
    ================================================================== */
 .newsletter{ background:var(--ochre); padding:80px 0; text-align:center; color:var(--cream); position:relative; overflow:hidden; }
@@ -1236,3 +1284,77 @@ p{ color:var(--bark-soft); }
   .story-frame, .story-caption{ opacity:1; transform:none; }
   .team-card:hover .team-photo img{ transform:none; }
 }
+
+/* ==================================================================
+   PACKAGE PAGE OVERVIEW (photo + short summary + day-by-day, one section)
+   Used on the itinerary pages, e.g. karamoja-exclusive-tour.html.
+   Every rule is scoped to .kp-overview, so other pages are not affected.
+   ================================================================== */
+
+/* One section, tight spacing */
+.kp-overview{
+  background:var(--sand-deep);
+  padding:32px 0 64px;
+}
+@media (max-width:768px){
+  .kp-overview{ padding:22px 0 48px; }
+}
+
+/* ---------- Photo ---------- */
+.kp-overview .kp-hero-figure{
+  position:relative;
+  height:auto;
+  aspect-ratio:21 / 9;
+  max-height:440px;
+  border-radius:2px;
+  background:linear-gradient(160deg,var(--dusk-panel),var(--dusk));
+  box-shadow:0 18px 40px rgba(43,36,29,0.2);
+}
+.kp-overview .kp-hero-figure img{
+  width:100%; height:100%;
+  object-fit:cover; object-position:center 45%;
+  filter:saturate(1.05) contrast(1.02);
+}
+/* Karamojong beadwork band along the bottom edge */
+.kp-overview .kp-hero-figure::after{
+  content:''; position:absolute; left:0; right:0; bottom:0; height:6px; z-index:2;
+  background:repeating-linear-gradient(90deg,var(--bead-red) 0 28px,var(--bead-gold) 28px 56px,var(--bark) 56px 84px,var(--bead-blue) 84px 112px,var(--cream) 112px 140px);
+}
+.kp-overview .kp-hero-figure figcaption{
+  position:absolute; left:0; right:0; bottom:6px; z-index:1;
+  padding:44px 20px 16px;
+  background:linear-gradient(180deg,transparent,rgba(36,28,21,0.82));
+  color:var(--cream);
+  font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase;
+}
+.kp-overview .kp-hero-figure figcaption i{ color:var(--bead-gold); margin-right:8px; }
+@media (max-width:640px){
+  .kp-overview .kp-hero-figure{ aspect-ratio:4 / 3; }
+}
+
+/* ---------- Short summary ---------- */
+.kp-overview .kp-summary{
+  max-width:760px;
+  margin:24px 0 0;
+  font-size:1.08rem;
+  line-height:1.65;
+  color:var(--bark);
+}
+
+/* ---------- Day-by-day heading ---------- */
+.kp-overview .kp-overview-title{
+  font-size:clamp(1.4rem,2.4vw,1.8rem);
+  margin:28px 0 12px;
+}
+
+/* ---------- Itinerary: always open, tighter rows ---------- */
+.kp-overview .kp-itinerary{
+  max-width:860px;
+  border-top:1px solid var(--line);
+}
+.kp-overview .kp-day summary{
+  padding:18px 0;
+  cursor:default;
+}
+.kp-overview .kp-day summary i{ display:none; }
+.kp-overview .kp-day-body{ padding-bottom:20px; }

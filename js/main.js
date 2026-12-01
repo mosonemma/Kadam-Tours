@@ -615,18 +615,30 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
   }
-
-  /* ---------- ITINERARY: EXPAND / COLLAPSE ALL ---------- */
+  /* ---------- ITINERARY: ALWAYS SHOW EVERY DAY ----------
+     The expand/collapse behaviour is removed on every itinerary page.
+     All day-by-day sections stay open, the "Expand all days" button is
+     hidden, and the +/× icon and click-to-close on each day are disabled. */
   const toggleAll = document.getElementById("toggleDays");
-  const dayItems = document.querySelectorAll(".kp-day");
-  if (toggleAll && dayItems.length) {
-    toggleAll.addEventListener("click", () => {
-      const anyClosed = [...dayItems].some(d => !d.open);
-      dayItems.forEach(d => { d.open = anyClosed; });
-      toggleAll.textContent = anyClosed ? "Collapse all days" : "Expand all days";
-      toggleAll.setAttribute("aria-expanded", String(anyClosed));
+  if (toggleAll) toggleAll.style.display = "none";
+
+  document.querySelectorAll(".kp-day").forEach(day => {
+    day.open = true;
+
+    const summary = day.querySelector("summary");
+    if (summary) {
+      summary.style.cursor = "default";
+      summary.setAttribute("tabindex", "-1");
+      summary.addEventListener("click", (event) => event.preventDefault());
+      const icon = summary.querySelector("i");
+      if (icon) icon.style.display = "none";
+    }
+
+    // Safety net: if anything closes a day, open it again
+    day.addEventListener("toggle", () => {
+      if (!day.open) day.open = true;
     });
-  }
+  });
 
   /* ---------- BACK TO TOP ---------- */
   const backToTop = document.createElement("button");
